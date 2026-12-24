@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+// import { Inter } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import TanstackProvider from '@/provider/TanStackProvider'
@@ -17,10 +17,10 @@ import {
   absoluteUrl,
 } from '@/lib/seo'
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter'
-})
+// const inter = Inter({
+//   subsets: ['latin'],
+//   variable: '--font-inter',
+// })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -180,7 +180,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={/* inter.variable */ undefined}>
       <head>
         <script
           type="application/ld+json"
