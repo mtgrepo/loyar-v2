@@ -10,6 +10,20 @@ const axiosInstance = axios.create({
   },
 });
 
+// Optional: Add interceptors for request/response
+axiosInstance.interceptors.request.use(
+  (config) => {
+    const apiKey = process.env.NEXT_API_KEY;
+    if (!apiKey) {
+      return Promise.reject(new Error('NEXT_API_KEY is not configured'));
+    }
+    config.headers['X-API-KEY'] = apiKey;
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
